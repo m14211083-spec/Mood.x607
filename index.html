@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بطاقتي التعريفية</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- AOS Animation CSS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Tajawal', sans-serif;
+      background-color: #0d0d0d;
+      color: #fff;
+      transition: all 0.5s ease;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 60px auto;
+      padding: 20px;
+    }
+
+    /* بطاقة مع صورة */
+    .profile-card {
+      background: linear-gradient(145deg, #1a1a1a, #333);
+      border: 2px solid #c0c0c0;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(255,255,255,0.1);
+      margin-bottom: 40px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .profile-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 25px rgba(255,255,255,0.2);
+    }
+
+    .profile-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid #c0c0c0;
+      margin-bottom: 15px;
+    }
+
+    .profile-card h2 {
+      margin: 0;
+      font-size: 2em;
+      color: #fff;
+    }
+
+    .profile-card p {
+      margin: 10px 0;
+      color: #ccc;
+      line-height: 1.5;
+    }
+
+    .profile-card .profile-more {
+      display: none;
+      margin-top: 10px;
+      font-size: 0.95em;
+      color: #aaa;
+    }
+
+    .show-more-btn {
+      margin-top: 10px;
+      display: inline-block;
+      background-color: transparent;
+      border: 1px solid #c0c0c0;
+      color: #c0c0c0;
+      padding: 8px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.95em;
+      transition: 0.3s ease;
+    }
+
+    .show-more-btn:hover {
+      background-color: #c0c0c0;
+      color: #0d0d0d;
+    }
+
+    /* أزرار الحسابات */
+    .social-buttons {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .social-buttons a {
+      flex: 1 1 45%;
+      text-decoration: none;
+      padding: 12px 0;
+      border-radius: 10px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      color: #0d0d0d;
+      border: 2px solid #c0c0c0;
+      background-color: #999;
+    }
+
+    .social-buttons a:hover {
+      background-color: #c0c0c0;
+      color: #0d0d0d;
+    }
+
+    /* بطاقة بدون صورة */
+    .message-card {
+      background: linear-gradient(145deg, #1a1a1a, #333);
+      border: 2px solid #c0c0c0;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 40px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(255,255,255,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .message-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 25px rgba(255,255,255,0.2);
+    }
+
+    .message-card h3 {
+      margin: 0;
+      font-size: 1.8em;
+      color: #fff;
+    }
+
+    .message-card p {
+      margin: 10px 0;
+      color: #ccc;
+      line-height: 1.5;
+    }
+
+    .message-card .message-more {
+      display: none;
+      margin-top: 10px;
+      font-size: 0.95em;
+      color: #aaa;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      color: #aaa;
+      border-top: 1px solid #444;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- بطاقة مع صورة -->
+    <div class="profile-card" data-aos="fade-up">
+      <img src="محمد.jpg" alt="مـُـحَـمِّـد | تـَـائـِـب..">
+      <h2>مـُـحَـمِّـد | تـَـائـِـب..</h2>
+      <p>تبي تعرف عني..</p>
+      <p class="profile-more">طبعا المعروف لا يعرف.. احاول اكون متواضع بس الكبرياء ونرجسيه تمشي بعروقي..</p>
+      <button class="show-more-btn" onclick="toggleMore(this)">عرض المزيد</button>
+
+      <div class="social-buttons">
+        <a href="https://www.instagram.com/mood.x607?igsh=MXE4azNmdWVyZHE3cA==" target="_blank"><i class="fab fa-instagram"></i> انستا</a>
+        <a href="https://wa.me/+966578795512?text=" target="_blank"><i class="fab fa-whatsapp"></i> واتس 1</a>
+        <a href="https://wa.me/+966571664509?text=" target="_blank"><i class="fab fa-whatsapp"></i> واتس 2</a>
+        <a href="https://t.me/Leader_Spark" target="_blank"><i class="fab fa-telegram"></i> تيلي</a>
+      </div>
+    </div>
+
+    <!-- بطاقة بدون صورة -->
+    <div class="message-card" data-aos="fade-up">
+      <h3>همم.. بعرف عن نفسي</h3>
+      <p>𝑴𝒀 𝑵𝑨𝑴𝑬 𝑰𝑺 𝑴𝑶𝑯𝑨𝑴𝑴𝑬𝑫, 𝑰'𝑴 17 𝒀𝑬𝑨𝑹𝑺 𝑶𝑳𝑫, 𝒀𝑬𝑴𝑬𝑵𝑰, 𝑨𝑵𝑫 𝑰𝑵 𝑺𝑯𝑶𝑹𝑻, 𝑰'𝑴 𝑻𝑯𝑬 𝑬𝑷𝑰𝑻𝑶𝑴𝑬 𝑶𝑭 𝑨𝑹𝑹𝑶𝑮𝑨𝑵𝑪𝑬 𝑨𝑵𝑫 𝑵𝑨𝑹𝑪𝑰𝑺𝑺𝑰𝑺𝑴.𝑵𝑶 𝑶𝑵𝑬 𝑰𝑺 𝑳𝑰𝑲𝑬 𝑴𝑬. 𝑬𝑽𝑬𝑵 𝑨𝑻 𝑴𝒀 𝑾𝑶𝑹𝑺𝑻, 𝑰'𝑴 𝑩𝑬𝑻𝑻𝑬𝑹 𝑻𝑯𝑨𝑵 𝒀𝑶𝑼 𝑨𝑻 𝒀𝑶𝑼𝑹 𝑩𝑬𝑺𝑻.</p>
+      <p class="message-more">لو كان خيرا.. لبقى..
+﴿ وَعَسَىٰ أَنْ تَكْرَهُوا شَيْئًا وَهُوَ خَيْرٌ لَكُمْ ﴾
+2025 نـوفـمـبـر 11..🖤
+*على فكرة عجبني غرورك الي منعك تكلمني بس جابرك تراقبني..*</p>
+      <button class="show-more-btn" onclick="toggleMore(this)">عرض المزيد</button>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2008 موقع تعريفي عن مـُـحَـمِّـد | تـَـائـِـب.. - جميع الحقوق محفوظة
+    <br>
+    مع تحيات المبرمج محمد..🖤
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 800,
+      easing: 'ease-in-out',
+      once: false
+    });
+
+    function toggleMore(btn) {
+      const moreText = btn.previousElementSibling;
+      if (moreText.style.display === "none" || moreText.style.display === "") {
+        moreText.style.display = "block";
+        btn.textContent = "إخفاء التفاصيل";
+      } else {
+        moreText.style.display = "none";
+        btn.textContent = "عرض المزيد";
+      }
+    }
+  </script>
+
+</body>
+</html>
